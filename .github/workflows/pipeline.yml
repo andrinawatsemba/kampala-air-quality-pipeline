@@ -1,0 +1,47 @@
+
+name: Air Quality Data Pipeline
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: air-quality-pipeline
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and validate environmental data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      TZ: Africa/Kampala
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Verify database configuration
+        run: |
+          python -c "import os; assert os.getenv('DATABASE_URL'), 'DATABASE_URL is missing'"
+
+      - name: Fetch, validate and load data
+        run: python src/load.py
+
+      - name: Run data quality checks
+        run: python src/checks.py
