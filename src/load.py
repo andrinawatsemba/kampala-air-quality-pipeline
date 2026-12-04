@@ -17,7 +17,11 @@ COLUMNS = [
 
 
 def get_connection():
-    # Local dev defaults match docker-compose.yml. Real secrets go in environment variables.
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        return psycopg2.connect(database_url)
+
     return psycopg2.connect(
         host=os.getenv("PGHOST", "localhost"),
         port=os.getenv("PGPORT", "5432"),
