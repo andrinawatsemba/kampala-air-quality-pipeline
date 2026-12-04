@@ -1,3 +1,6 @@
 __pycache__/
 .env
 *.pbix
+.env.local
+.venv/
+*.pyc

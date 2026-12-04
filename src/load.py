@@ -5,6 +5,8 @@ import os
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
+from pathlib import Path
+from dotenv import load_dotenv
 
 from ingest import fetch_kampala_data
 
@@ -15,7 +17,9 @@ COLUMNS = [
     "temperature_2m", "relative_humidity_2m", "precipitation", "is_forecast",
 ]
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+load_dotenv(PROJECT_ROOT / ".env") 
 def get_connection():
     database_url = os.getenv("DATABASE_URL")
 
