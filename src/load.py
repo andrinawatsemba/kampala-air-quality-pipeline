@@ -7,7 +7,7 @@ import psycopg2
 from psycopg2.extras import execute_values
 from pathlib import Path
 from dotenv import load_dotenv
-
+from clean import clean_data
 from ingest import fetch_kampala_data
 
 log = logging.getLogger(__name__)
@@ -37,6 +37,7 @@ def get_connection():
 
 def load(df: pd.DataFrame) -> int:
     """Insert rows. If an hour already exists, update it (forecast rows become real readings)."""
+    df = clean_data(df)
     data = df[COLUMNS].astype(object).where(df[COLUMNS].notna(), None)  # NaN -> NULL
     rows = [tuple(r) for r in data.itertuples(index=False, name=None)]
 
