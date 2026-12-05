@@ -1,5 +1,10 @@
 
-import { useEffect, useState } from 'react'
+import {
+  useEffect,
+  useState,
+  lazy,
+  Suspense,
+} from 'react'
 
 import {
   MapPin,
@@ -10,10 +15,6 @@ import {
 } from 'lucide-react'
 
 import Sidebar from './components/Sidebar'
-import Overview from './pages/Overview'
-import Analytics from './pages/Analytics'
-import Weather from './pages/Weather'
-import DataExplorer from './pages/DataExplorer'
 
 import { api } from './services/api'
 
@@ -24,11 +25,35 @@ import {
 
 import './App.css'
 
+// Load individual pages only when needed.
+const Overview = lazy(() => import('./pages/Overview'))
+const Analytics = lazy(() => import('./pages/Analytics'))
+const Weather = lazy(() => import('./pages/Weather'))
+const DataExplorer = lazy(() => import('./pages/DataExplorer'))
+
 const PAGE_TITLES = {
   overview: 'Air quality overview',
   analytics: 'Pollution analytics',
   weather: 'Weather conditions',
   data: 'Data explorer',
+}
+
+function LoadingPage() {
+  return (
+    <section
+      className="panel loading-state"
+      role="status"
+    >
+      <RefreshCw
+        size={28}
+        className="spinning"
+      />
+
+      <h3>Loading page</h3>
+
+      <p>Preparing your environmental dashboard...</p>
+    </section>
+  )
 }
 
 export default function App() {
@@ -146,7 +171,10 @@ export default function App() {
         </header>
 
         {loading && !data && (
-          <div className="panel loading-state">
+          <div
+            className="panel loading-state"
+            role="status"
+          >
             <RefreshCw
               className="spinning"
               size={30}
@@ -182,7 +210,13 @@ export default function App() {
         {data && (
           <>
             <div className="system-bar">
-              <div className="system-status">
+              <div
+                className={
+                  error
+                    ? 'system-status stale'
+                    : 'system-status'
+                }
+              >
                 {error ? (
                   <AlertCircle size={17} />
                 ) : (
@@ -197,7 +231,7 @@ export default function App() {
               </div>
 
               <span>
-                Updated: {formatTime(data.latest.time)}
+                Latest estimate: {formatTime(data.latest.time)}
               </span>
 
               <span
@@ -209,7 +243,9 @@ export default function App() {
               </span>
             </div>
 
-            {renderPage()}
+            <Suspense fallback={<LoadingPage />}>
+              {renderPage()}
+            </Suspense>
 
             <div className="information-note">
               <Info size={20} />
