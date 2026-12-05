@@ -516,3 +516,381 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Pollution analytics */
+
+.analytics-heading {
+  margin-bottom: 20px;
+}
+
+.analytics-panel {
+  margin-bottom: 22px;
+  padding: 24px;
+}
+
+.analytics-panel .panel-heading {
+  margin-bottom: 24px;
+}
+
+.filter-select {
+  border: 1px solid #d6e2dc;
+  background: #fff;
+  color: #245a49;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-select:focus-visible {
+  outline: 2px solid #267762;
+  outline-offset: 2px;
+}
+
+.chart-caption {
+  margin-top: 18px;
+  color: #71857d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Reusable data tables */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th {
+  padding: 14px 16px;
+  background: #f1f5f3;
+  color: #61776e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #e6ede9;
+  color: #345448;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: #f6faf8;
+}
+
+.rank-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  background: #eaf5ef;
+  color: #267762;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.coverage-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coverage-track {
+  width: 100px;
+  height: 7px;
+  background: #e6ede9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.coverage-fill {
+  height: 100%;
+  background: #267762;
+  border-radius: 10px;
+}
+
+.table-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.table-status.complete {
+  color: #267762;
+  background: #e8f4ed;
+}
+
+.table-status.partial {
+  color: #a16207;
+  background: #fef3df;
+}
+
+@media (max-width: 700px) {
+  .analytics-panel {
+    padding: 16px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px;
+  }
+
+  .coverage-track {
+    width: 65px;
+  }
+}
+
+
+/* Weather page */
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #245a49;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #d6e2dc;
+  padding: 11px 14px;
+  border-radius: 9px;
+}
+
+.toggle-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #267762;
+  cursor: pointer;
+}
+
+.weather-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  border: 1px solid #dce8e0;
+  background: #eaf2ed;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #587469;
+}
+
+.weather-summary strong {
+  color: #245a49;
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+@media (max-width: 700px) {
+  .weather-summary {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .toggle-label {
+    font-size: 12px;
+  }
+}
+
+/* Data Explorer */
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  background: #267762;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.download-button:hover:not(:disabled) {
+  background: #1d6251;
+}
+
+.explorer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.explorer-stat {
+  background: white;
+  border: 1px solid #e0e8e3;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.explorer-stat span {
+  font-size: 12px;
+  color: #71857d;
+}
+
+.explorer-stat strong {
+  color: #153e32;
+  font-size: 29px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid #d6e2dc;
+  border-radius: 8px;
+  color: #71857d;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #245a49;
+  font-size: 13px;
+}
+
+.search-field:focus-within {
+  outline: 2px solid #267762;
+  outline-offset: 2px;
+}
+
+.search-field input::placeholder {
+  color: #94a59d;
+}
+
+.explorer-table th {
+  padding: 0;
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 15px;
+  width: 100%;
+  color: #61776e;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sort-button:hover {
+  color: #267762;
+}
+
+.sort-button span {
+  color: #267762;
+  font-size: 15px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 20px;
+  color: #71857d;
+  font-size: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-button {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #d6e2dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #267762;
+}
+
+.page-button:hover:not(:disabled) {
+  background: #eaf5ef;
+}
+
+.page-button:disabled {
+  opacity: 0.4;
+}
+
+@media (max-width: 1000px) {
+  .explorer-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .explorer-toolbar {
+    align-items: stretch;
+  }
+
+  .search-field {
+    flex-basis: 100%;
+  }
+
+  .explorer-stat {
+    padding: 15px;
+  }
+
+  .explorer-stat strong {
+    font-size: 24px;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+}

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+
 import {
   MapPin,
   RefreshCw,
@@ -10,6 +11,10 @@ import {
 
 import Sidebar from './components/Sidebar'
 import Overview from './pages/Overview'
+import Analytics from './pages/Analytics'
+import Weather from './pages/Weather'
+import DataExplorer from './pages/DataExplorer'
+
 import { api } from './services/api'
 
 import {
@@ -77,6 +82,35 @@ export default function App() {
     age >= 0 &&
     age <= 6
 
+  function renderPage() {
+    switch (activePage) {
+      case 'overview':
+        return (
+          <Overview
+            latest={data.latest}
+            records={data.records}
+          />
+        )
+
+      case 'analytics':
+        return <Analytics refresh={refresh} />
+
+      case 'weather':
+        return (
+          <Weather
+            latest={data.latest}
+            records={data.records}
+          />
+        )
+
+      case 'data':
+        return <DataExplorer refresh={refresh} />
+
+      default:
+        return null
+    }
+  }
+
   return (
     <div className="app-layout">
       <Sidebar
@@ -97,22 +131,32 @@ export default function App() {
 
           <button
             className="refresh-button"
-            onClick={() => setRefresh((value) => value + 1)}
+            onClick={() =>
+              setRefresh((value) => value + 1)
+            }
             disabled={loading}
           >
             <RefreshCw
               size={17}
               className={loading ? 'spinning' : ''}
             />
+
             {loading ? 'Refreshing...' : 'Refresh data'}
           </button>
         </header>
 
         {loading && !data && (
           <div className="panel loading-state">
-            <RefreshCw className="spinning" size={30} />
+            <RefreshCw
+              className="spinning"
+              size={30}
+            />
+
             <h3>Loading environmental data</h3>
-            <p>Connecting to the AirWatch backend...</p>
+
+            <p>
+              Connecting to the AirWatch backend...
+            </p>
           </div>
         )}
 
@@ -121,8 +165,12 @@ export default function App() {
             <AlertCircle size={22} />
 
             <div>
-              <strong>Unable to refresh environmental data</strong>
+              <strong>
+                Unable to refresh environmental data
+              </strong>
+
               <p>{error}</p>
+
               <p>
                 Check that the FastAPI backend is running.
                 {data && ' Previously loaded data is shown below.'}
@@ -161,26 +209,7 @@ export default function App() {
               </span>
             </div>
 
-            {activePage === 'overview' ? (
-              <Overview
-                latest={data.latest}
-                records={data.records}
-              />
-            ) : (
-              <section className="panel empty-state">
-                <h2>{PAGE_TITLES[activePage]}</h2>
-                <p>
-                  This section is under development.
-                </p>
-
-                <button
-                  className="refresh-button"
-                  onClick={() => setActivePage('overview')}
-                >
-                  Return to overview
-                </button>
-              </section>
-            )}
+            {renderPage()}
 
             <div className="information-note">
               <Info size={20} />
