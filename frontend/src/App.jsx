@@ -183,7 +183,9 @@ export default function App() {
             <h3>Loading environmental data</h3>
 
             <p>
-              Connecting to the AirWatch backend...
+              Connecting to the AirWatch backend.
+  The server may take a minute or longer
+  to wake up after inactivity.
             </p>
           </div>
         )}
