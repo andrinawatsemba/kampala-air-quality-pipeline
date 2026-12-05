@@ -1,6 +1,6 @@
 
 const API_BASE = (
-  import.meta.env.VITE_API_URL || '/api'
+  import.meta.env?.VITE_API_URL || '/api'
 ).replace(/\/$/, '')
 
 async function request(endpoint, params = {}, signal) {
@@ -8,12 +8,25 @@ async function request(endpoint, params = {}, signal) {
 
   const url = `${API_BASE}${endpoint}${query ? `?${query}` : ''}`
 
-  const response = await fetch(url, {
-    signal,
-    headers: {
-      Accept: 'application/json',
-    },
-  })
+  let response
+
+  try {
+    response = await fetch(url, {
+      signal,
+      headers: {
+        Accept: 'application/json',
+      },
+    })
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw error
+    }
+
+    throw new Error(
+      'Unable to connect to the environmental data service',
+      { cause: error }
+    )
+  }
 
   if (!response.ok) {
     throw new Error(
